@@ -12,19 +12,20 @@ Table Used:
 ===============================================================================
 */
 
--- Retrieve a list of all tables in the database
+-- ✅ Retrieve a list of all tables in the current database
 SELECT 
-    TABLE_CATALOG, 
-    TABLE_SCHEMA, 
-    TABLE_NAME, 
-    TABLE_TYPE
-FROM INFORMATION_SCHEMA.TABLES;
+    table_catalog, 
+    table_schema, 
+    table_name, 
+    table_type
+FROM information_schema.tables
+WHERE table_schema NOT IN ('pg_catalog', 'information_schema');
 
--- Retrieve all columns for a specific table (dim_customers)
+-- ✅ Retrieve all columns for a specific table (dim_customers)
 SELECT 
-    COLUMN_NAME, 
-    DATA_TYPE, 
-    IS_NULLABLE, 
-    CHARACTER_MAXIMUM_LENGTH
-FROM INFORMATION_SCHEMA.COLUMNS
-WHERE TABLE_NAME = 'dim_customers';
+    column_name, 
+    data_type, 
+    is_nullable, 
+    character_maximum_length
+FROM information_schema.columns
+WHERE table_name = 'dim_customers';
