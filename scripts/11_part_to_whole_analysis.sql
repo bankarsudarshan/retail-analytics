@@ -12,7 +12,7 @@ SQL Functions Used:
     - Window Functions: SUM() OVER() for total calculations.
 ===============================================================================
 */
--- Which categories contribute the most to overall sales?
+-- ✅ Determine which categories contribute the most to overall sales
 WITH category_sales AS (
     SELECT
         p.category,
@@ -26,6 +26,6 @@ SELECT
     category,
     total_sales,
     SUM(total_sales) OVER () AS overall_sales,
-    ROUND((CAST(total_sales AS FLOAT) / SUM(total_sales) OVER ()) * 100, 2) AS percentage_of_total
+    ROUND((total_sales::FLOAT / SUM(total_sales) OVER ()) * 100, 2) AS percentage_of_total
 FROM category_sales
 ORDER BY total_sales DESC;

@@ -13,19 +13,11 @@ Table Used:
 */
 
 -- ✅ Retrieve a list of all tables in the current database
-SELECT 
-    table_catalog, 
-    table_schema, 
-    table_name, 
-    table_type
+SELECT table_catalog, table_schema, table_name, table_type
 FROM information_schema.tables
 WHERE table_schema NOT IN ('pg_catalog', 'information_schema');
 
 -- ✅ Retrieve all columns for a specific table (dim_customers)
-SELECT 
-    column_name, 
-    data_type, 
-    is_nullable, 
-    character_maximum_length
+SELECT column_name, data_type, is_nullable, character_maximum_length
 FROM information_schema.columns
 WHERE table_name = 'dim_customers';

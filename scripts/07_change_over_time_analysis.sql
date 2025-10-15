@@ -12,38 +12,36 @@ SQL Functions Used:
     - Aggregate Functions: SUM(), COUNT(), AVG()
 ===============================================================================
 */
-
--- Analyse sales performance over time
--- Quick Date Functions
+-- ✅ Analyse sales performance over time (Year–Month grouping)
 SELECT
-    YEAR(order_date) AS order_year,
-    MONTH(order_date) AS order_month,
+    EXTRACT(YEAR FROM order_date) AS order_year,
+    EXTRACT(MONTH FROM order_date) AS order_month,
     SUM(sales_amount) AS total_sales,
     COUNT(DISTINCT customer_key) AS total_customers,
     SUM(quantity) AS total_quantity
 FROM gold.fact_sales
 WHERE order_date IS NOT NULL
-GROUP BY YEAR(order_date), MONTH(order_date)
-ORDER BY YEAR(order_date), MONTH(order_date);
+GROUP BY EXTRACT(YEAR FROM order_date), EXTRACT(MONTH FROM order_date)
+ORDER BY order_year, order_month;
 
--- DATETRUNC()
+-- ✅ Using DATE_TRUNC() for monthly aggregation
 SELECT
-    DATETRUNC(month, order_date) AS order_date,
+    DATE_TRUNC('month', order_date) AS order_month,
     SUM(sales_amount) AS total_sales,
     COUNT(DISTINCT customer_key) AS total_customers,
     SUM(quantity) AS total_quantity
 FROM gold.fact_sales
 WHERE order_date IS NOT NULL
-GROUP BY DATETRUNC(month, order_date)
-ORDER BY DATETRUNC(month, order_date);
+GROUP BY DATE_TRUNC('month', order_date)
+ORDER BY order_month;
 
--- FORMAT()
+-- ✅ Formatted month-year representation (like '2025-Oct')
 SELECT
-    FORMAT(order_date, 'yyyy-MMM') AS order_date,
+    TO_CHAR(order_date, 'YYYY-Mon') AS order_period,
     SUM(sales_amount) AS total_sales,
     COUNT(DISTINCT customer_key) AS total_customers,
     SUM(quantity) AS total_quantity
 FROM gold.fact_sales
 WHERE order_date IS NOT NULL
-GROUP BY FORMAT(order_date, 'yyyy-MMM')
-ORDER BY FORMAT(order_date, 'yyyy-MMM');
+GROUP BY TO_CHAR(order_date, 'YYYY-Mon')
+ORDER BY MIN(order_date);
